@@ -28,6 +28,15 @@ python manage.py createsuperuser
 python manage.py runserver
 
 
+🔑 Environment Variables
+This project uses environment variables for configuration.
+Create a .env file in the root directory based on .env.example:
+DJANGO_SECRET_KEY=your-secret-key
+DJANGO_DEBUG=True
+# DATABASE_URL=postgres://username:password@localhost:5432/dbname
+
+
+
 🧩 API Endpoints
 POST   /api/auth/register/         # Register new user
 POST   /api/auth/login/            # Obtain auth token (username & password)
