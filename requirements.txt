@@ -1,0 +1,1 @@
+Django>=4.2\ndjangorestframework>=3.14\ndjangorestframework-authtoken>=1.1\npython-dotenv>=0.21\n

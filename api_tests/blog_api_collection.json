@@ -1,0 +1,110 @@
+{
+  "info": {
+    "name": "Django Blog API",
+    "_postman_id": "12345-67890",
+    "description": "API collection for testing Django Blog API endpoints.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Register",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "url": {
+          "raw": "http://127.0.0.1:8000/accounts/register/",
+          "host": ["127.0.0.1:8000"],
+          "path": ["accounts", "register"]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"username\": \"user1\",\n  \"password\": \"Pass1234\",\n  \"email\": \"user1@example.com\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Login",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "url": {
+          "raw": "http://127.0.0.1:8000/accounts/login/",
+          "host": ["127.0.0.1:8000"],
+          "path": ["accounts", "login"]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"username\": \"user1\",\n  \"password\": \"Pass1234\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Create Post",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Token {{auth_token}}" }
+        ],
+        "url": {
+          "raw": "http://127.0.0.1:8000/posts/",
+          "host": ["127.0.0.1:8000"],
+          "path": ["posts"]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"My Post\",\n  \"content\": \"Hello World\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Like Post",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Token {{auth_token}}" }
+        ],
+        "url": {
+          "raw": "http://127.0.0.1:8000/posts/1/like/",
+          "host": ["127.0.0.1:8000"],
+          "path": ["posts", "1", "like"]
+        }
+      }
+    },
+    {
+      "name": "Comment on Post",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Token {{auth_token}}" }
+        ],
+        "url": {
+          "raw": "http://127.0.0.1:8000/posts/1/comment/",
+          "host": ["127.0.0.1:8000"],
+          "path": ["posts", "1", "comment"]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"content\": \"Nice post!\"\n}"
+        }
+      }
+    },
+    {
+      "name": "List Posts",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "http://127.0.0.1:8000/posts/",
+          "host": ["127.0.0.1:8000"],
+          "path": ["posts"]
+        }
+      }
+    }
+  ]
+}
